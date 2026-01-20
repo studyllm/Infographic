@@ -1,23 +1,23 @@
-import type {HTMLAttributes} from 'react';
+import type { HTMLAttributes } from 'react';
 import * as React from 'react';
-import {useContext, useMemo} from 'react';
+import { useContext, useMemo } from 'react';
 
 import ButtonLink from 'components/ButtonLink';
-import {finishedTranslations} from 'utils/finishedTranslations';
-import {IconNavArrow} from '../Icon/IconNavArrow';
+import { finishedTranslations } from 'utils/finishedTranslations';
+import { IconNavArrow } from '../Icon/IconNavArrow';
 import BlogCard from './BlogCard';
 import CodeBlock from './CodeBlock';
-import {ConsoleBlock, ConsoleBlockMulti, ConsoleLogLine} from './ConsoleBlock';
+import { ConsoleBlock, ConsoleBlockMulti, ConsoleLogLine } from './ConsoleBlock';
 import ExpandableCallout from './ExpandableCallout';
 import ExpandableExample from './ExpandableExample';
-import {H1, H2, H3, H4, H5} from './Heading';
+import { H1, H2, H3, H4, H5 } from './Heading';
 import InlineCode from './InlineCode';
 import Intro from './Intro';
-import {LanguagesContext} from './LanguagesContext';
+import { LanguagesContext } from './LanguagesContext';
 import Link from './Link';
-import {PackageImport} from './PackageImport';
-import type {Toc, TocItem} from './TocContext';
-import {TocContext} from './TocContext';
+import { PackageImport } from './PackageImport';
+import type { Toc, TocItem } from './TocContext';
+import { TocContext } from './TocContext';
 
 import ErrorDecoder from './ErrorDecoder';
 import {
@@ -48,15 +48,15 @@ const Divider = () => (
   <hr className="my-6 block border-b border-t-0 border-border dark:border-border-dark" />
 );
 
-const Warning = ({children}: {children: React.ReactNode}) => (
+const Warning = ({ children }: { children: React.ReactNode }) => (
   <ExpandableCallout type="warning">{children}</ExpandableCallout>
 );
 
-const Note = ({children}: {children: React.ReactNode}) => (
+const Note = ({ children }: { children: React.ReactNode }) => (
   <ExpandableCallout type="note">{children}</ExpandableCallout>
 );
 
-const Blockquote = ({children, ...props}: HTMLAttributes<HTMLQuoteElement>) => {
+const Blockquote = ({ children, ...props }: HTMLAttributes<HTMLQuoteElement>) => {
   return (
     <blockquote
       className="mdx-blockquote py-4 px-8 my-8 shadow-inner-border dark:shadow-inner-border-dark bg-highlight dark:bg-highlight-dark bg-opacity-50 rounded-2xl leading-6 flex relative"
@@ -99,7 +99,7 @@ function LearnMore({
   );
 }
 
-function Math({children}: {children: any}) {
+function Math({ children }: { children: any }) {
   return (
     <span
       style={{
@@ -111,7 +111,7 @@ function Math({children}: {children: any}) {
   );
 }
 
-function MathI({children}: {children: any}) {
+function MathI({ children }: { children: any }) {
   return (
     <span
       style={{
@@ -163,7 +163,7 @@ function InlineToc() {
   return <InlineTocItem items={root.children} />;
 }
 
-function InlineTocItem({items}: {items: Array<NestedTocNode>}) {
+function InlineTocItem({ items }: { items: Array<NestedTocNode> }) {
   return (
     <UL>
       {items.map((node) => (
@@ -178,11 +178,11 @@ function InlineTocItem({items}: {items: Array<NestedTocNode>}) {
 
 type TranslationProgress = 'complete' | 'in-progress';
 
-function LanguageList({progress}: {progress: TranslationProgress}) {
+function LanguageList({ progress }: { progress: TranslationProgress }) {
   const allLanguages = React.useContext(LanguagesContext) ?? [];
   const languages = allLanguages
     .filter(
-      ({code}) =>
+      ({ code }) =>
         code !== 'en' &&
         (progress === 'complete'
           ? finishedTranslations.includes(code)
@@ -191,7 +191,7 @@ function LanguageList({progress}: {progress: TranslationProgress}) {
     .sort((a, b) => a.enName.localeCompare(b.enName));
   return (
     <UL>
-      {languages.map(({code, name, enName}) => {
+      {languages.map(({ code, name, enName }) => {
         return (
           <LI key={code}>
             <Link href={`https://${code}.react.dev/`}>
@@ -209,7 +209,8 @@ function LanguageList({progress}: {progress: TranslationProgress}) {
 }
 
 function Image(props: any) {
-  const {alt, ...rest} = props;
+  const { alt, ...rest } = props;
+  /* eslint-disable-next-line @next/next/no-img-element */
   return <img alt={alt} className="max-w-[calc(min(700px,100%))]" {...rest} />;
 }
 
@@ -239,10 +240,10 @@ export const MDXComponents = {
     title: string;
     excerpt: string;
   }) => <ExpandableExample {...props} type="DeepDive" />,
-  FullWidth({children}: {children: any}) {
+  FullWidth({ children }: { children: any }) {
     return children;
   },
-  MaxWidth({children}: {children: any}) {
+  MaxWidth({ children }: { children: any }) {
     return <div className="max-w-4xl ms-0 2xl:mx-auto">{children}</div>;
   },
   Warning,

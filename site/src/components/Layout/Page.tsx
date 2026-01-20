@@ -1,21 +1,20 @@
-import {useRouter} from 'next/router';
+import { useRouter } from 'next/router';
 import * as React from 'react';
-import {Suspense} from 'react';
-import {Footer} from './Footer';
-import {SidebarNav} from './SidebarNav';
-import {Toc} from './Toc';
+import { Suspense } from 'react';
+import { SidebarNav } from './SidebarNav';
+import { Toc } from './Toc';
 // import SocialBanner from '../SocialBanner';
 import cn from 'classnames';
-import {DocsPageFooter} from 'components/DocsFooter';
-import type {RouteItem} from 'components/Layout/getRouteMeta';
-import type {TocItem} from 'components/MDX/TocContext';
+import { DocsPageFooter } from 'components/DocsFooter';
+import type { RouteItem } from 'components/Layout/getRouteMeta';
+import type { TocItem } from 'components/MDX/TocContext';
 import PageHeading from 'components/PageHeading';
-import {Seo} from 'components/Seo';
-import {Languages, LanguagesContext} from '../MDX/LanguagesContext';
-import {TocContext} from '../MDX/TocContext';
-import {getRouteMeta} from './getRouteMeta';
-import {HomeContent} from './HomeContent';
-import {TopNav} from './TopNav';
+import { Seo } from 'components/Seo';
+import { Languages, LanguagesContext } from '../MDX/LanguagesContext';
+import { TocContext } from '../MDX/TocContext';
+import { getRouteMeta } from './getRouteMeta';
+import { HomeContent } from './HomeContent';
+import { TopNav } from './TopNav';
 
 import(/* webpackPrefetch: true */ '../MDX/CodeBlock/CodeBlock');
 
@@ -32,16 +31,15 @@ interface PageProps {
     description?: string;
   };
   section:
-    | 'learn'
-    | 'reference'
-    | 'gallery'
-    | 'ai'
-    | 'icon'
-    | 'home'
-    | 'editor'
-    | 'unknown';
+  | 'learn'
+  | 'reference'
+  | 'gallery'
+  | 'ai'
+  | 'icon'
+  | 'home'
+  | 'editor'
+  | 'unknown';
   languages?: Languages | null;
-  showFooter?: boolean;
   showSidebar?: boolean;
   showTitle?: boolean;
   showTopNav?: boolean;
@@ -59,15 +57,14 @@ export function Page({
   meta,
   section,
   languages = null,
-  showFooter = true,
   showSidebar = true,
   showTitle = true,
   showTopNav = true,
   topNavOptions,
 }: PageProps) {
-  const {asPath} = useRouter();
+  const { asPath } = useRouter();
   const cleanedPath = asPath.split(/[\?\#]/)[0];
-  const {route, nextRoute, prevRoute, breadcrumbs, order} = getRouteMeta(
+  const { route, nextRoute, prevRoute, breadcrumbs, order } = getRouteMeta(
     cleanedPath,
     routeTree
   );
@@ -80,7 +77,7 @@ export function Page({
 
   React.useEffect(() => {
     const handleFullscreenChange = (e: Event) => {
-      const customEvent = e as CustomEvent<{fullscreen: boolean}>;
+      const customEvent = e as CustomEvent<{ fullscreen: boolean }>;
       setHideTopNav(customEvent.detail.fullscreen);
     };
 
@@ -90,7 +87,7 @@ export function Page({
   }, []);
 
   let content;
-  if (isHomePage) {
+  if (isHomePage && section === 'home') {
     content = <HomeContent />;
   } else {
     content = (
@@ -155,7 +152,7 @@ export function Page({
         title={title}
         titleForTitleTag={meta.titleForTitleTag}
         isHomePage={isHomePage}
-        image={`/images/og-` + section + '.png'}
+        image={`/ images / og - ` + section + '.png'}
         searchOrder={searchOrder}
       />
       {/* <SocialBanner /> */}
@@ -172,7 +169,7 @@ export function Page({
       <div
         className={cn(
           hasColumns &&
-            'grid grid-cols-only-content lg:grid-cols-sidebar-content 2xl:grid-cols-sidebar-content-toc'
+          'grid grid-cols-only-content lg:grid-cols-sidebar-content 2xl:grid-cols-sidebar-content-toc'
         )}>
         {showSidebar && (
           <div className="lg:-mt-16 z-10">
@@ -198,12 +195,12 @@ export function Page({
                 'self-stretch w-full',
                 isHomePage && 'bg-wash dark:bg-gray-95 mt-[-1px]'
               )}>
-              {!isHomePage && showFooter && (
+              {/* {!isHomePage && showFooter && (
                 <div className="w-full px-5 pt-10 mx-auto sm:px-12 md:px-12 md:pt-12 lg:pt-10">
                   <hr className="mx-auto max-w-7xl border-border dark:border-border-dark" />
                 </div>
-              )}
-              {showFooter && (
+              )} */}
+              {/* {showFooter && (
                 <div
                   className={cn(
                     'py-12 px-5 sm:px-12 md:px-12 sm:py-12 md:py-16 lg:py-14',
@@ -211,7 +208,7 @@ export function Page({
                   )}>
                   <Footer />
                 </div>
-              )}
+              )} */}
             </div>
           </main>
         </Suspense>

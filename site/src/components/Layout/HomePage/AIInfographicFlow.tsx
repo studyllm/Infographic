@@ -1,10 +1,10 @@
-import {motion, useInView} from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import Image from 'next/image';
-import {useRef} from 'react';
+import { useRef } from 'react';
 
 export function AIInfographicFlow() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, {once: true, margin: '-100px'});
+  const isInView = useInView(containerRef, { once: true, margin: '-100px' });
 
   const imgProps = {
     src: 'https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*NQfsRok_qYoAAAAAXQAAAAgAemJ7AQ/original.svg',
@@ -19,17 +19,19 @@ export function AIInfographicFlow() {
     <motion.div
       ref={containerRef}
       className="w-full py-8 flex items-center justify-center"
-      initial={{opacity: 0, y: 40}}
-      animate={isInView ? {opacity: 1, y: 0} : {opacity: 0, y: 40}}
-      transition={{duration: 0.8, ease: [0.16, 1, 0.3, 1]}}>
+      initial={{ opacity: 0, y: 40 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
       <div className="w-full max-w-3xl mx-auto px-4">
         <Image
           {...imgProps}
+          alt={imgProps.alt}
           src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*NQfsRok_qYoAAAAAXQAAAAgAemJ7AQ/original.svg"
           className="w-full h-auto block dark:hidden"
         />
         <Image
           {...imgProps}
+          alt={imgProps.alt}
           src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*4KcXS5qkNEkAAAAAXWAAAAgAemJ7AQ/original.svg"
           className="w-full h-auto hidden dark:block"
         />

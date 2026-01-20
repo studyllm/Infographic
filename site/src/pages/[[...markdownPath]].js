@@ -1,14 +1,15 @@
-import {Page} from 'components/Layout/Page';
-import {MDXComponents} from 'components/MDX/MDXComponents';
-import {useRouter} from 'next/router';
-import {Fragment, useEffect, useMemo, useState} from 'react';
+import { Page } from 'components/Layout/Page';
+import { AIPageContent } from 'components/AIPlayground';
+import { MDXComponents } from 'components/MDX/MDXComponents';
+import { useRouter } from 'next/router';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import compileMDX from 'utils/compileMDX';
 import sidebarHome from '../sidebarHome.json';
 import sidebarLearnEn from '../sidebarLearn.en.json';
 import sidebarLearn from '../sidebarLearn.json';
 import sidebarReferenceEn from '../sidebarReference.en.json';
 import sidebarReference from '../sidebarReference.json';
-import {getStoredLanguage} from '../utils/i18n';
+import { getStoredLanguage } from '../utils/i18n';
 
 export default function Layout({
   content,
@@ -20,6 +21,7 @@ export default function Layout({
   metaEn,
 }) {
   const [currentLang, setCurrentLang] = useState('zh-CN');
+  const section = useActiveSection();
 
   useEffect(() => {
     const lang = getStoredLanguage();
@@ -41,7 +43,11 @@ export default function Layout({
     () => JSON.parse(activeToc, reviveNodeOnClient),
     [activeToc]
   );
-  const section = useActiveSection();
+
+  if (section === 'home') {
+    return <AIPageContent />;
+  }
+
   let routeTree;
   switch (section) {
     case 'home':
@@ -68,7 +74,7 @@ export default function Layout({
 }
 
 function useActiveSection() {
-  const {asPath} = useRouter();
+  const { asPath } = useRouter();
   const cleanedPath = asPath.split(/[\?\#]/)[0];
   if (cleanedPath === '/') {
     return 'home';
@@ -93,7 +99,7 @@ function reviveNodeOnClient(parentPropertyName, val) {
     let props = val[3];
     if (Type === 'wrapper') {
       Type = Fragment;
-      props = {children: props.children};
+      props = { children: props.children };
     }
     if (Type in MDXComponents) {
       Type = MDXComponents[Type];
@@ -117,7 +123,7 @@ export async function getStaticProps(context) {
   let path = (context.params.markdownPath || []).join('/') || 'index';
 
   if (path.startsWith('_next')) {
-    return {notFound: true};
+    return { notFound: true };
   }
 
   // Try to load both Chinese and English versions
@@ -132,7 +138,7 @@ export async function getStaticProps(context) {
       mdx = fs.readFileSync(rootDir + path + '/index.md', 'utf8');
     } catch (e) {
       // Instead of throwing, return 404
-      return {notFound: true};
+      return { notFound: true };
     }
   }
 
@@ -150,7 +156,7 @@ export async function getStaticProps(context) {
     }
   }
 
-  const {toc, content, meta, languages} = await compileMDX(mdx, path, {});
+  const { toc, content, meta, languages } = await compileMDX(mdx, path, {});
 
   let tocEn = toc;
   let contentEn = content;
@@ -178,8 +184,8 @@ export async function getStaticProps(context) {
 
 // Collect all MDX files for static generation.
 export async function getStaticPaths() {
-  const {promisify} = require('util');
-  const {resolve} = require('path');
+  const { promisify } = require('util');
+  const { resolve } = require('path');
   const fs = require('fs');
   const readdir = promisify(fs.readdir);
   const stat = promisify(fs.stat);

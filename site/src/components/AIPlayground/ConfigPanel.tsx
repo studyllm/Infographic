@@ -1,10 +1,10 @@
-import {Modal, Select} from 'antd';
+import { Modal, Select } from 'antd';
 import Image from 'next/image';
-import {useEffect, useState} from 'react';
-import {useLocaleBundle} from '../../hooks/useTranslation';
-import {DEFAULT_CONFIG, PROVIDER_OPTIONS} from './constants';
-import {fetchModels} from './Service';
-import {AIConfig, AIProvider} from './types';
+import { useEffect, useState } from 'react';
+import { useLocaleBundle } from '../../hooks/useTranslation';
+import { DEFAULT_CONFIG, PROVIDER_OPTIONS } from './constants';
+import { fetchModels } from './Service';
+import { AIConfig, AIProvider } from './types';
 
 const TRANSLATIONS = {
   'zh-CN': {
@@ -69,13 +69,13 @@ export function ConfigPanel({
     const baseUrl = (stored && stored.baseUrl) || preset.baseUrl || '';
     const nextConfig: AIConfig =
       stored && stored.provider === provider
-        ? {...stored, baseUrl}
+        ? { ...stored, baseUrl }
         : {
-            provider,
-            baseUrl,
-            model: '',
-            apiKey: '',
-          };
+          provider,
+          baseUrl,
+          model: '',
+          apiKey: '',
+        };
     setDraft(nextConfig);
     setModels(nextConfig.model ? [nextConfig.model] : []);
   };
@@ -116,7 +116,7 @@ export function ConfigPanel({
       const nextList = list.length ? list : cached;
       setModels(nextList);
       if (!nextList.includes(draft.model) && nextList.length) {
-        setDraft((prev) => ({...prev, model: nextList[0]}));
+        setDraft((prev) => ({ ...prev, model: nextList[0] }));
       }
       setLoadingModels(false);
     };
@@ -185,7 +185,7 @@ export function ConfigPanel({
                 <input
                   value={draft.baseUrl}
                   onChange={(e) =>
-                    setDraft({...draft, baseUrl: e.target.value})
+                    setDraft({ ...draft, baseUrl: e.target.value })
                   }
                   className="w-full rounded-xl border border-border dark:border-border-dark bg-wash dark:bg-wash-dark px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary text-base"
                   placeholder="https://api.openai.com/v1"
@@ -198,7 +198,7 @@ export function ConfigPanel({
                 </label>
                 <input
                   value={draft.apiKey}
-                  onChange={(e) => setDraft({...draft, apiKey: e.target.value})}
+                  onChange={(e) => setDraft({ ...draft, apiKey: e.target.value })}
                   className="w-full rounded-xl border border-border dark:border-border-dark bg-wash dark:bg-wash-dark px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary text-base"
                   placeholder="sk-..."
                   type="password"
@@ -225,7 +225,7 @@ export function ConfigPanel({
                   showSearch
                   onChange={(next) => {
                     if (typeof next !== 'string') return;
-                    setDraft({...draft, model: next});
+                    setDraft({ ...draft, model: next });
                   }}
                 />
                 {loadingModels ? (

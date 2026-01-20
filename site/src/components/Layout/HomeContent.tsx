@@ -1,6 +1,7 @@
 import cn from 'classnames';
 import NextLink from 'next/link';
-import {useRouter} from 'next/router';
+import NextImage from 'next/image';
+import { useRouter } from 'next/router';
 import {
   useEffect,
   useRef,
@@ -11,22 +12,22 @@ import {
   type RefObject,
 } from 'react';
 
-import {VERSION} from '@antv/infographic';
-import {ExternalLink} from 'components/ExternalLink';
-import {IconChevron} from 'components/Icon/IconChevron';
-import {IconGitHub} from 'components/Icon/IconGitHub';
-import {IconStarTwinkle} from 'components/Icon/IconStarTwinkle';
-import {Logo} from 'components/Logo';
+import { VERSION } from '@antv/infographic';
+import { ExternalLink } from 'components/ExternalLink';
+import { IconChevron } from 'components/Icon/IconChevron';
+import { IconGitHub } from 'components/Icon/IconGitHub';
+import { IconStarTwinkle } from 'components/Icon/IconStarTwinkle';
+import { Logo } from 'components/Logo';
 import BlogCard from 'components/MDX/BlogCard';
 import CodeBlock from 'components/MDX/CodeBlock';
-import {useLocaleBundle} from '../../hooks/useTranslation';
+import { useLocaleBundle } from '../../hooks/useTranslation';
 import ButtonLink from '../ButtonLink';
-import {AIInfographicFlow} from './HomePage/AIInfographicFlow';
-import {CodePlayground} from './HomePage/CodePlayground';
-import {Gallery} from './HomePage/Gallery';
-import {QuickStartDemo, useQuickStartDemoCode} from './HomePage/QuickStartDemo';
-import {StreamingSyntaxShowcase} from './HomePage/StreamingSyntaxShowcase';
-import {StylizeDemo} from './HomePage/StylizeDemo';
+import { AIInfographicFlow } from './HomePage/AIInfographicFlow';
+import { CodePlayground } from './HomePage/CodePlayground';
+import { Gallery } from './HomePage/Gallery';
+import { QuickStartDemo, useQuickStartDemoCode } from './HomePage/QuickStartDemo';
+import { StreamingSyntaxShowcase } from './HomePage/StreamingSyntaxShowcase';
+import { StylizeDemo } from './HomePage/StylizeDemo';
 
 type SectionBackground = 'left-card' | 'right-card' | null;
 
@@ -292,7 +293,7 @@ function Section({
           observer.disconnect();
         }
       },
-      {rootMargin}
+      { rootMargin }
     );
 
     observer.observe(node);
@@ -306,9 +307,9 @@ function Section({
         'mx-auto flex flex-col w-full',
         background === null && 'max-w-7xl',
         background === 'left-card' &&
-          'bg-gradient-left dark:bg-gradient-left-dark border-t border-primary/10 dark:border-primary-dark/10 ',
+        'bg-gradient-left dark:bg-gradient-left-dark border-t border-primary/10 dark:border-primary-dark/10 ',
         background === 'right-card' &&
-          'bg-gradient-right dark:bg-gradient-right-dark border-t border-primary/5 dark:border-primary-dark/5'
+        'bg-gradient-right dark:bg-gradient-right-dark border-t border-primary/5 dark:border-primary-dark/5'
       )}
       style={{
         contain: 'content',
@@ -317,14 +318,14 @@ function Section({
         {isVisible ? (
           children
         ) : (
-          <div aria-hidden="true" style={{minHeight: placeholderHeight}} />
+          <div aria-hidden="true" style={{ minHeight: placeholderHeight }} />
         )}
       </div>
     </div>
   );
 }
 
-function Header({children}: BasicProps) {
+function Header({ children }: BasicProps) {
   return (
     <h2 className="leading-xl font-display text-primary dark:text-primary-dark font-semibold text-5xl lg:text-6xl -mt-4 mb-7 w-full max-w-3xl lg:max-w-xl">
       {children}
@@ -332,7 +333,7 @@ function Header({children}: BasicProps) {
   );
 }
 
-function Para({children}: BasicProps) {
+function Para({ children }: BasicProps) {
   return (
     <p className="max-w-3xl mx-auto text-lg lg:text-xl text-secondary dark:text-secondary-dark leading-normal">
       {children}
@@ -340,7 +341,7 @@ function Para({children}: BasicProps) {
   );
 }
 
-function Center({children}: BasicProps) {
+function Center({ children }: BasicProps) {
   return (
     <div className="px-5 lg:px-0 max-w-4xl lg:text-center text-white text-opacity-80 flex flex-col items-center justify-center">
       {children}
@@ -348,7 +349,7 @@ function Center({children}: BasicProps) {
   );
 }
 
-function FullBleed({children}: BasicProps) {
+function FullBleed({ children }: BasicProps) {
   return (
     <div className="max-w-7xl mx-auto flex flex-col w-full">{children}</div>
   );
@@ -695,9 +696,11 @@ export function HomeContent(): JSX.Element {
                 </div>
               </div>
               <div className="w-full lg:w-6/12 flex flex-col items-center lg:items-end">
-                <img
+                <NextImage
                   src="https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A*15OrQo7ftkAAAAAASxAAAAgAemJ7AQ/original"
                   alt={sectionContent.evolution.alt}
+                  width={800}
+                  height={600}
                   className="w-full h-auto rounded-2xl lg:max-h-[480px] object-contain"
                   draggable={false}
                 />
@@ -835,7 +838,7 @@ function renderCTAIcon(icon: CTAProps['icon']) {
   );
 }
 
-function CTA({children, icon, href}: CTAProps) {
+function CTA({ children, icon, href }: CTAProps) {
   const linkClassName =
     'focus:outline-none focus-visible:outline focus-visible:outline-link focus:outline-offset-2 focus-visible:dark:focus:outline-link-dark group cursor-pointer w-auto justify-center inline-flex font-bold items-center mt-10 outline-none hover:bg-gray-40/5 active:bg-gray-40/10 hover:dark:bg-gray-60/5 active:dark:bg-gray-60/10 leading-tight hover:bg-opacity-80 text-lg py-2.5 rounded-full px-4 sm:px-6 ease-in-out shadow-secondary-button-stroke dark:shadow-secondary-button-stroke-dark text-primary dark:text-primary-dark';
   const content = (
@@ -1005,17 +1008,17 @@ function ExamplePanel({
         'max-w-3xl rounded-2xl mx-auto text-secondary leading-normal bg-white dark:bg-gray-950 overflow-hidden w-full overflow-y-auto',
         noShadow ? 'shadow-none' : 'shadow-nav dark:shadow-nav-dark'
       )}
-      style={{height}}>
+      style={{ height }}>
       <div
         className={noPadding ? 'p-0' : 'p-4'}
-        style={{contentVisibility: 'auto', marginTop: contentMarginTop}}>
+        style={{ contentVisibility: 'auto', marginTop: contentMarginTop }}>
         {children}
       </div>
     </div>
   );
 }
 
-function Code({children}: BasicProps) {
+function Code({ children }: BasicProps) {
   return (
     <code
       dir="ltr"

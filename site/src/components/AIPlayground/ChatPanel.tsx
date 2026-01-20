@@ -1,9 +1,9 @@
-import {InfographicOptions} from '@antv/infographic';
-import {Tooltip} from 'antd';
-import {motion} from 'framer-motion';
-import {useEffect, useRef, useState} from 'react';
-import {useLocaleBundle} from '../../hooks/useTranslation';
-import {IconErrorCircle} from '../Icon/IconErrorCircle';
+import { InfographicOptions } from '@antv/infographic';
+import { Tooltip } from 'antd';
+import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { useLocaleBundle } from '../../hooks/useTranslation';
+import { IconErrorCircle } from '../Icon/IconErrorCircle';
 
 const TRANSLATIONS = {
   'zh-CN': {
@@ -51,7 +51,6 @@ export function ChatPanel({
   onSelectHistory,
   onRetry,
   onDelete,
-  onOpenConfig,
   onClear,
   examples,
   panelClassName = 'min-h-[520px] h-[640px] max-h-[75vh]',
@@ -61,24 +60,12 @@ export function ChatPanel({
   onPromptChange: (value: string) => void;
   onSend: (text?: string) => void;
   textareaRef: React.RefObject<HTMLTextAreaElement | null>;
-  history: Array<{
-    id: string;
-    title: string;
-    text: string;
-    status: 'pending' | 'ready' | 'error';
-    error?: string;
-    syntax?: string;
-    config?: Partial<InfographicOptions>;
-  }>;
-  onSelectHistory: (
-    syntax?: string,
-    config?: Partial<InfographicOptions>
-  ) => void;
+  history: any[];
+  onSelectHistory: (syntax?: string, config?: any) => void;
   onRetry: (id: string, text: string) => void;
   onDelete: (id: string) => void;
-  onOpenConfig: () => void;
   onClear: () => void;
-  examples: Array<{title: string; text: string}>;
+  examples: any[];
   panelClassName?: string;
 }) {
   const historyRef = useRef<HTMLDivElement>(null);
@@ -105,16 +92,16 @@ export function ChatPanel({
   return (
     <motion.div
       layout
-      initial={{opacity: 0, y: 24}}
-      animate={{opacity: 1, y: 0}}
-      transition={{duration: 0.45, ease: 'easeOut'}}
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className={`rounded-2xl border border-border dark:border-border-dark bg-card dark:bg-card-dark shadow-nav dark:shadow-nav-dark p-5 lg:p-6 flex flex-col overflow-visible ${panelClassName}`}>
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-4">
         <p className="text-base font-semibold text-primary dark:text-primary-dark">
           {chatTexts.historyTitle}
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <button
+          {/* <button
             type="button"
             onClick={onOpenConfig}
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border dark:border-border-dark bg-wash dark:bg-wash-dark text-xs font-medium text-primary dark:text-primary-dark hover:border-link hover:text-link dark:hover:border-link-dark dark:hover:text-link-dark transition-colors">
@@ -137,7 +124,7 @@ export function ChatPanel({
               />
             </svg>
             {chatTexts.configure}
-          </button>
+          </button> */}
           <button
             type="button"
             onClick={onClear}
@@ -224,25 +211,21 @@ export function ChatPanel({
                     }
                   }}
                   onClick={handleSelect}
-                  className={`group relative w-full rounded-2xl border text-left transition-all duration-300 ease-out ${
-                    showError ? 'px-3 py-3' : 'px-4 py-4'
-                  } ${
-                    disabled || isError
+                  className={`group relative w-full rounded-2xl border text-left transition-all duration-300 ease-out ${showError ? 'px-3 py-3' : 'px-4 py-4'
+                    } ${disabled || isError
                       ? 'border-border dark:border-border-dark bg-card dark:bg-card-dark opacity-60 cursor-not-allowed'
                       : isExpanded
                         ? 'border-link/70 dark:border-link-dark/60 bg-wash dark:bg-wash-dark shadow-[0_18px_45px_-30px_rgba(22,35,70,0.32),0_12px_32px_-22px_rgba(77,116,202,0.55),0_0_0_1px_rgba(255,255,255,0.35)] dark:shadow-[0_18px_48px_-30px_rgba(0,0,0,0.55),0_12px_32px_-22px_rgba(120,150,220,0.5),0_0_0_1px_rgba(255,255,255,0.06)] -translate-y-0.5 cursor-pointer'
                         : 'border-border dark:border-border-dark bg-wash dark:bg-wash-dark hover:border-link/40 dark:hover:border-link-dark/50 cursor-pointer'
-                  }`}>
+                    }`}>
                   <div className="flex items-center gap-3">
                     <div className="flex-1 min-w-0">
                       <div
-                        className={`overflow-hidden transition-[max-height] duration-200 ease-in-out ${
-                          isExpanded ? 'max-h-[260px]' : 'max-h-[24px]'
-                        }`}>
-                        <p
-                          className={`text-[13px] leading-relaxed text-secondary dark:text-secondary-dark ${
-                            isExpanded ? '' : 'line-clamp-1'
+                        className={`overflow-hidden transition-[max-height] duration-200 ease-in-out ${isExpanded ? 'max-h-[260px]' : 'max-h-[24px]'
                           }`}>
+                        <p
+                          className={`text-[13px] leading-relaxed text-secondary dark:text-secondary-dark ${isExpanded ? '' : 'line-clamp-1'
+                            }`}>
                           {item.text}
                         </p>
                       </div>

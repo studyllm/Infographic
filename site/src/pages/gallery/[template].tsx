@@ -1,8 +1,8 @@
-import {GetStaticPaths, GetStaticProps} from 'next';
+import { GetStaticPaths, GetStaticProps } from 'next';
 import DetailPage from '../../components/Gallery/DetailPage';
-import {TEMPLATES} from '../../components/Gallery/templates';
-import {Page} from '../../components/Layout/Page';
-import {useLocaleBundle} from '../../hooks/useTranslation';
+import { TEMPLATES } from '../../components/Gallery/templates';
+import { Page } from '../../components/Layout/Page';
+import { useLocaleBundle } from '../../hooks/useTranslation';
 
 const TRANSLATIONS = {
   'zh-CN': {
@@ -19,16 +19,15 @@ interface Props {
   template: string;
 }
 
-export default function ExampleDetail({template}: Props) {
+export default function ExampleDetail({ template }: Props) {
   const t = useLocaleBundle(TRANSLATIONS);
 
   return (
     <Page
       toc={[]}
-      routeTree={{title: t.routeTitle, path: '/gallery', routes: []}}
-      meta={{title: `${template} - ${t.gallery}`}}
-      section="gallery"
-      showFooter={false}>
+      routeTree={{ title: t.routeTitle, path: '/gallery', routes: [] }}
+      meta={{ title: `${template} - ${t.gallery}` }}
+      section="gallery">
       <DetailPage templateId={template} />
     </Page>
   );
@@ -36,7 +35,7 @@ export default function ExampleDetail({template}: Props) {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const paths = TEMPLATES.map((t) => ({
-    params: {template: t.template},
+    params: { template: t.template },
   }));
 
   return {
@@ -45,10 +44,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
 };
 
-export const getStaticProps: GetStaticProps<Props> = async ({params}) => {
+export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   const template = params?.template;
   if (typeof template !== 'string') {
-    return {notFound: true};
+    return { notFound: true };
   }
 
   return {

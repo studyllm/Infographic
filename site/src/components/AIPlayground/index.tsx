@@ -1,19 +1,18 @@
-import {InfographicOptions} from '@antv/infographic';
-import {CopyToast, useCopyToast} from 'components/CopyToast';
-import {Page} from 'components/Layout/Page';
-import CodeBlock from 'components/MDX/CodeBlock';
-import {motion} from 'framer-motion';
-import {useRouter} from 'next/router';
-import {useCallback, useEffect, useRef, useState} from 'react';
-import {useLocaleBundle} from '../../hooks/useTranslation';
-import {IconStarTwinkle} from '../Icon/IconStarTwinkle';
-import {ChatPanel} from './ChatPanel';
-import {ConfigPanel} from './ConfigPanel';
-import {PreviewPanel} from './PreviewPanel';
-import {sendMessageStream} from './Service';
-import {DEFAULT_CONFIG, PROVIDER_OPTIONS, STORAGE_KEYS} from './constants';
-import {formatJSON} from './helpers';
-import type {AIConfig, AIModelConfig, AIProvider, ChatMessage} from './types';
+import { InfographicOptions } from '@antv/infographic';
+import { CopyToast, useCopyToast } from 'components/CopyToast';
+import { Page } from 'components/Layout/Page';
+import { motion } from 'framer-motion';
+import { useRouter } from 'next/router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocaleBundle } from '../../hooks/useTranslation';
+import { IconStarTwinkle } from '../Icon/IconStarTwinkle';
+import { ChatPanel } from './ChatPanel';
+import { ConfigPanel } from './ConfigPanel';
+import { PreviewPanel } from './PreviewPanel';
+import { sendMessageStream } from './Service';
+import { DEFAULT_CONFIG, PROVIDER_OPTIONS, STORAGE_KEYS } from './constants';
+import { formatJSON } from './helpers';
+import type { AIConfig, AIModelConfig, AIProvider, ChatMessage } from './types';
 
 const TRANSLATIONS = {
   'zh-CN': {
@@ -21,7 +20,7 @@ const TRANSLATIONS = {
     metaTitle: 'AI 生成信息图',
     hero: {
       title: 'AI',
-      highlight: 'Infographic',
+      highlight: '文字生成图表',
       description:
         '将你在日常写作、汇报或其他文字工作中遇到的内容粘贴到这里，AI 会理解语境并为你生成相匹配的信息图方案',
     },
@@ -90,19 +89,19 @@ $skill-installer install https://github.com/antvis/Infographic/tree/main/.skills
     },
     examples: [
       {
-        title: '🎯 产品生命周期管理',
-        text: '产品从导入期到成长期，销量快速攀升，市场份额从5%增长至25%。成熟期达到峰值40%后保持稳定。衰退期开始下滑至15%。通过在成长期加大营销投入，成熟期优化成本结构，衰退期及时推出升级产品，实现平稳过渡。',
+        title: '学习中央经济工作会议精神',
+        text: '做一张图，标题为 学习贯彻落实中央经济工作会议“5个必须” 。5个必须内容为：一是必须充分挖掘经济潜能。大国经济的重要特征是回旋余地大，内部可循环，能够独立自主、自立自强。二是必须坚持政策支持和改革创新并举。三是必须做到放得活又管得好。四是必须坚持投资于物和投资于人紧密结合。五是必须以苦练内功来应对外部挑战。',
       },
       {
-        title: '💰 客户价值分层',
-        text: '将客户分为四个层级：VIP客户占比5%但贡献45%营收，高价值客户占15%贡献30%营收，普通客户占30%贡献20%营收，低价值客户占50%仅贡献5%营收。针对不同层级制定差异化服务策略，重点维护高价值客群，激活潜力客户。',
+        title: '支部品牌',
+        text: '做一张图，标题为 2026年党建品牌建设。内容为： 五矿发展股份有限公司党委通过全力建设"提质、赋能"党建品牌，大力推行"党建+"理念，切实将党建优势转化为发展优势、党建资源转化为发展资源、党建成果转化为发展成果，真正做到"围绕发展抓党建，抓好党建促发展"，以高质量党建引领企业高质量发展。',
       },
       {
-        title: '🌍 全球市场布局进展',
-        text: '2020年聚焦亚太市场，营收占比60%。2021年拓展欧洲市场，占比提升至25%。2022年进军北美，三大市场形成均衡格局，分别为40%、30%、25%。2023年新兴市场突破，拉美和中东合计贡献15%，全球化布局初步完成。',
+        title: '【2026年工作计划】',
+        text: '做一张图，标题为 2026年1月党建工作计划，内容为：（1）召开县直机关党的建设工作会议（2）开展“学毛选·砺初心·担使命——新时代机关党员干部能力提升行动”（3）开展“学毛选·砺初心·担使命”系列活动（之一）——毛泽东诗词主题书法展 （4）召开县直机关所属党组织书记抓基层党建工作述职评议会议（5）指导所属党组织召开组织生活会（6）走访慰问所属党组织生活困难党员、新中国成立前入党的老党员（7）开展县直机关党费托底及党费核查工作（8）开展春季征兵宣传动员及报名等工作（9）开展党风廉政谈心谈话活动（10）开展县直机关工委所属党组织“评星定级”工作（11）开展争做“四好”共产党员活动（12）举办第36期“机关领先”微课堂暨县直机关党员“月月学”教育培训——邀请县委社会工作部 讲解“志愿服务活动”相关知识（13）指导所属党组织开展1月份主题党日活动',
       },
     ],
-    fallbackSyntax: `infographic list-row-horizontal-icon-arrow\ndata\n  title 客户增长引擎\n  desc 多渠道触达与复购提升\n  items\n    - label 线索获取\n      value 18.6\n      desc 渠道投放与内容获客\n      icon mdi/rocket-launch\n    - label 转化提效\n      value 12.4\n      desc 线索评分与自动跟进\n      icon mdi/progress-check\n    - label 复购提升\n      value 9.8\n      desc 会员体系与权益运营\n      icon mdi/account-sync\n    - label 产品增长\n      value 10.2\n      desc 试用转化与功能引导\n      icon mdi/chart-line`,
+    fallbackSyntax: `infographic list-row-horizontal-icon-arrow\ndata\n  title 客户增长引擎\n  desc 多渠道触达与复购提升\n  items\n - label 线索获取\n      value 18.6\n      desc 渠道投放与内容获客\n      icon mdi/rocket-launch\n - label 转化提效\n      value 12.4\n      desc 线索评分与自动跟进\n      icon mdi/progress-check\n - label 复购提升\n      value 9.8\n      desc 会员体系与权益运营\n      icon mdi/account-sync\n - label 产品增长\n      value 10.2\n      desc 试用转化与功能引导\n      icon mdi/chart-line`,
   },
   'en-US': {
     pending: 'Pending input',
@@ -190,7 +189,7 @@ $skill-installer install https://github.com/antvis/Infographic/tree/main/.skills
         text: 'In 2020, focused on the Asia-Pacific market, accounting for 60% of revenue. In 2021, expanded to the European market, increasing to 25%. In 2022, entered North America, forming a balanced pattern across three major markets at 40%, 30%, and 25% respectively. In 2023, emerging markets broke through, with Latin America and the Middle East contributing a combined 15%, completing the initial globalization layout.',
       },
     ],
-    fallbackSyntax: `infographic list-row-horizontal-icon-arrow\ndata\n  title Customer Growth Engine\n  desc Multi-channel reach and retention\n  items\n    - label Lead Acquisition\n      value 18.6\n      desc Paid media and content marketing\n      icon mdi/rocket-launch\n    - label Conversion Boost\n      value 12.4\n      desc Lead scoring with automated follow-ups\n      icon mdi/progress-check\n    - label Loyalty Growth\n      value 9.8\n      desc Membership programs and benefits\n      icon mdi/account-sync\n    - label Product Growth\n      value 10.2\n      desc Trial conversion and feature onboarding\n      icon mdi/chart-line`,
+    fallbackSyntax: `infographic list-row-horizontal-icon-arrow\ndata\n  title Customer Growth Engine\n  desc Multi-channel reach and retention\n  items\n - label Lead Acquisition\n      value 18.6\n      desc Paid media and content marketing\n      icon mdi/rocket-launch\n - label Conversion Boost\n      value 12.4\n      desc Lead scoring with automated follow-ups\n      icon mdi/progress-check\n - label Loyalty Growth\n      value 9.8\n      desc Membership programs and benefits\n      icon mdi/account-sync\n - label Product Growth\n      value 10.2\n      desc Trial conversion and feature onboarding\n      icon mdi/chart-line`,
   },
 };
 
@@ -349,14 +348,15 @@ const normalizeStoredHistory = (
 
 export function AIPageContent() {
   const router = useRouter();
-  const aiTexts = useLocaleBundle(TRANSLATIONS);
-  const heroTexts = aiTexts.hero;
-  const workspaceLabel = aiTexts.workspaceLabel;
-  const skillsSection = aiTexts.skills;
-  const notifications = aiTexts.notifications;
-  const examplePrompts = aiTexts.examples;
-  const fallbackSyntax = aiTexts.fallbackSyntax;
-  const metaTitle = aiTexts.metaTitle;
+  const {
+    hero: heroTexts,
+    workspaceLabel,
+    examples: examplePrompts,
+    fallbackSyntax,
+    metaTitle,
+    pending: pendingLabel,
+    errors: errorTexts,
+  } = useLocaleBundle(TRANSLATIONS);
   const [prompt, setPrompt] = useState('');
   const [history, setHistory] = useState<HistoryRecord[]>([]);
   const [config, setConfig] = useState<AIConfig>(DEFAULT_CONFIG);
@@ -378,7 +378,7 @@ export function AIPageContent() {
   const autoStartRef = useRef(false);
   const [hasHydrated, setHasHydrated] = useState(false);
   const PANEL_HEIGHT_CLASS = 'min-h-[520px] h-[640px] max-h-[75vh]';
-  const {message: copyHint, show: showCopyHint} = useCopyToast();
+  const { message: copyHint, show: showCopyHint } = useCopyToast();
 
   useEffect(() => {
     setMounted(true);
@@ -389,7 +389,7 @@ export function AIPageContent() {
     if (savedConfig) {
       try {
         const parsed = JSON.parse(savedConfig);
-        const {configs, currentProvider} = normalizeStoredConfigs(parsed);
+        const { configs, currentProvider } = normalizeStoredConfigs(parsed);
         setConfigMap(configs);
         let targetProvider: AIProvider | undefined = undefined;
         if (currentProvider && configs[currentProvider]) {
@@ -403,14 +403,14 @@ export function AIPageContent() {
           DEFAULT_CONFIG.provider;
         setConfig(configs[fallbackProvider] || DEFAULT_CONFIG);
       } catch {
-        setConfigMap({[DEFAULT_CONFIG.provider]: DEFAULT_CONFIG} as Config);
+        setConfigMap({ [DEFAULT_CONFIG.provider]: DEFAULT_CONFIG } as Config);
         setConfig(DEFAULT_CONFIG);
       }
     }
     if (savedMessages) {
       try {
         const parsed = JSON.parse(savedMessages);
-        setHistory(normalizeStoredHistory(parsed, aiTexts.pending));
+        setHistory(normalizeStoredHistory(parsed, pendingLabel));
       } catch {
         setHistory([]);
       }
@@ -460,7 +460,7 @@ export function AIPageContent() {
       }
     }
     setHasHydrated(true);
-  }, [aiTexts.pending]);
+  }, [pendingLabel]);
 
   useEffect(() => {
     if (!mounted || recoveredPendingRef.current || isGenerating) return;
@@ -473,13 +473,13 @@ export function AIPageContent() {
         next[next.length - 1] = {
           ...last,
           status: 'error',
-          error: aiTexts.errors.requestIncomplete,
+          error: errorTexts.requestIncomplete,
         };
         return next;
       });
       setActiveTab('preview');
     }
-  }, [history, mounted, isGenerating, aiTexts.errors.requestIncomplete]);
+  }, [history, mounted, isGenerating, errorTexts.requestIncomplete]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -502,12 +502,12 @@ export function AIPageContent() {
     if (previewKind === 'json' && jsonPreview) {
       localStorage.setItem(
         STORAGE_KEYS.infographic,
-        JSON.stringify({kind: 'json', value: jsonPreview})
+        JSON.stringify({ kind: 'json', value: jsonPreview })
       );
     } else if (previewKind === 'syntax' && editorText) {
       localStorage.setItem(
         STORAGE_KEYS.infographic,
-        JSON.stringify({kind: 'syntax', value: editorText})
+        JSON.stringify({ kind: 'syntax', value: editorText })
       );
     } else {
       localStorage.removeItem(STORAGE_KEYS.infographic);
@@ -521,12 +521,12 @@ export function AIPageContent() {
         prev.map((item) =>
           item.id === userId
             ? {
-                ...item,
-                status: 'pending',
-                error: undefined,
-                syntax: undefined,
-                config: undefined,
-              }
+              ...item,
+              status: 'pending',
+              error: undefined,
+              syntax: undefined,
+              config: undefined,
+            }
             : item
         )
       );
@@ -543,11 +543,11 @@ export function AIPageContent() {
           role: 'user' | 'assistant' | 'system';
           content: string;
         }> = [
-          {
-            role: 'user',
-            content,
-          },
-        ];
+            {
+              role: 'user',
+              content,
+            },
+          ];
 
         let rawBuffer = '';
         let syntaxBuffer = '';
@@ -575,30 +575,30 @@ export function AIPageContent() {
               prev.map((item) =>
                 item.id === userId
                   ? {
-                      ...item,
-                      status: hasSyntax ? 'ready' : 'error',
-                      error: hasSyntax ? undefined : aiTexts.errors.noOutput,
-                      syntax: hasSyntax ? syntaxBuffer : undefined,
-                      config: hasSyntax ? undefined : item.config,
-                    }
+                    ...item,
+                    status: hasSyntax ? 'ready' : 'error',
+                    error: hasSyntax ? undefined : errorTexts.noOutput,
+                    syntax: hasSyntax ? syntaxBuffer : undefined,
+                    config: hasSyntax ? undefined : item.config,
+                  }
                   : item
               )
             );
             if (!hasSyntax) {
-              setPreviewError(aiTexts.errors.noModel);
+              setPreviewError(errorTexts.noModel);
             }
           },
           (error) => {
-            const message = error.message || aiTexts.errors.generationFailed;
+            const message = error.message || errorTexts.generationFailed;
             setHistory((prev) =>
               prev.map((item) =>
                 item.id === userId
                   ? {
-                      ...item,
-                      status: 'error',
-                      error: message,
-                      syntax: undefined,
-                    }
+                    ...item,
+                    status: 'error',
+                    error: message,
+                    syntax: undefined,
+                  }
                   : item
               )
             );
@@ -609,17 +609,17 @@ export function AIPageContent() {
         const message =
           error instanceof Error && error.message
             ? error.message
-            : aiTexts.errors.generationFailed;
+            : errorTexts.generationFailed;
         setHistory((prev) =>
           prev.map((item) =>
             item.id === userId
               ? {
-                  ...item,
-                  status: 'error',
-                  error: message,
-                  syntax: undefined,
-                  config: undefined,
-                }
+                ...item,
+                status: 'error',
+                error: message,
+                syntax: undefined,
+                config: undefined,
+              }
               : item
           )
         );
@@ -631,9 +631,9 @@ export function AIPageContent() {
     },
     [
       config,
-      aiTexts.errors.noOutput,
-      aiTexts.errors.noModel,
-      aiTexts.errors.generationFailed,
+      errorTexts.noOutput,
+      errorTexts.noModel,
+      errorTexts.generationFailed,
     ]
   );
 
@@ -654,14 +654,14 @@ export function AIPageContent() {
           prev.map((item) =>
             item.id === targetId
               ? {
-                  ...item,
-                  text: content,
-                  title: createTitle(content, aiTexts.pending),
-                  status: 'pending',
-                  error: undefined,
-                  syntax: undefined,
-                  config: undefined,
-                }
+                ...item,
+                text: content,
+                title: createTitle(content, pendingLabel),
+                status: 'pending',
+                error: undefined,
+                syntax: undefined,
+                config: undefined,
+              }
               : item
           )
         );
@@ -672,7 +672,7 @@ export function AIPageContent() {
             text: content,
             status: 'pending',
           },
-          aiTexts.pending
+          pendingLabel
         );
         requestId = newRecord.id;
         setHistory((prev) => [...prev, newRecord]);
@@ -685,7 +685,7 @@ export function AIPageContent() {
 
       await requestInfographic(content, requestId);
     },
-    [prompt, retryingId, history, requestInfographic, aiTexts.pending]
+    [prompt, retryingId, history, requestInfographic, pendingLabel]
   );
 
   useEffect(() => {
@@ -700,30 +700,20 @@ export function AIPageContent() {
     autoStartRef.current = true;
     setPrompt(normalized);
     void handleSend(normalized);
-    const {prompt: _omit, ...rest} = router.query;
+    const { prompt: _omit, ...rest } = router.query;
     void router.replace(
       {
         pathname: router.pathname,
         query: rest,
       },
       undefined,
-      {shallow: true}
+      { shallow: true }
     );
   }, [router, router.isReady, router.query.prompt, hasHydrated, handleSend]);
 
   const handleCopyHint = useCallback(
     (hint: string) => showCopyHint(hint),
     [showCopyHint]
-  );
-
-  const handleCopySkill = useCallback(
-    (name: string) => {
-      if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-      void navigator.clipboard.writeText(name).then(() => {
-        showCopyHint(notifications.copySkill);
-      });
-    },
-    [notifications.copySkill, showCopyHint]
   );
 
   const handleClear = () => {
@@ -778,7 +768,7 @@ export function AIPageContent() {
         setPreviewError(null);
       } catch (err) {
         setPreviewError(
-          err instanceof Error ? err.message : aiTexts.errors.jsonParse
+          err instanceof Error ? err.message : errorTexts.jsonParse
         );
       }
     } else {
@@ -797,8 +787,8 @@ export function AIPageContent() {
   return (
     <Page
       toc={[]}
-      routeTree={{title: 'AI', path: '/ai', routes: []}}
-      meta={{title: metaTitle}}
+      routeTree={{ title: 'AI', path: '/ai', routes: [] }}
+      meta={{ title: metaTitle }}
       section="ai"
       topNavOptions={{
         hideBrandWhenHeroVisible: true,
@@ -814,9 +804,9 @@ export function AIPageContent() {
           {/* Header Section */}
           <motion.header
             id="ai-hero-anchor"
-            initial={{opacity: 0, y: 20}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: 0.6, ease: 'easeOut'}}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
             className="space-y-6">
             <div>
               <h1 className="flex items-center gap-3 text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight text-primary dark:text-primary-dark">
@@ -837,9 +827,9 @@ export function AIPageContent() {
           </motion.header>
 
           <motion.section
-            initial={{opacity: 0, y: 10}}
-            animate={{opacity: 1, y: 0}}
-            transition={{duration: 0.5, ease: 'easeOut', delay: 0.1}}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
             className="space-y-5">
             <div className="space-y-2">
               <p className="text-sm font-medium text-tertiary dark:text-tertiary-dark">
@@ -858,7 +848,6 @@ export function AIPageContent() {
                 onSelectHistory={handleSelectHistory}
                 onRetry={handleRetry}
                 onDelete={handleDelete}
-                onOpenConfig={() => setIsConfigOpen(true)}
                 onClear={handleClear}
                 examples={examplePrompts}
                 panelClassName={PANEL_HEIGHT_CLASS}
@@ -883,7 +872,7 @@ export function AIPageContent() {
             </div>
           </motion.section>
 
-          <motion.section
+          {/* <motion.section
             initial={{opacity: 0, y: 12}}
             animate={{opacity: 1, y: 0}}
             transition={{duration: 0.5, ease: 'easeOut', delay: 0.2}}
@@ -936,7 +925,7 @@ export function AIPageContent() {
                 </CodeBlock>
               </div>
             </div>
-          </motion.section>
+          </motion.section> */}
 
           <CopyToast message={copyHint} />
         </div>
@@ -1005,7 +994,7 @@ function normalizeStoredConfigs(raw: any): {
     if ('configs' in raw && raw.configs && typeof raw.configs === 'object') {
       Object.entries(raw.configs).forEach(([key, value]) => {
         const provider = isAIProvider(key) ? key : undefined;
-        const merged = {...(value as any), provider: provider || undefined};
+        const merged = { ...(value as any), provider: provider || undefined };
         tryAdd(merged);
       });
     } else if ('provider' in raw) {
@@ -1021,5 +1010,5 @@ function normalizeStoredConfigs(raw: any): {
     ? raw.currentProvider
     : undefined;
 
-  return {configs, currentProvider};
+  return { configs, currentProvider };
 }

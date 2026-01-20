@@ -1,11 +1,11 @@
-import {AnimatePresence, motion} from 'framer-motion';
-import {uniq} from 'lodash-es';
-import {ArrowRight, Filter, Layers, Sparkles, X} from 'lucide-react';
-import {useRouter} from 'next/router';
-import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {useLocaleBundle} from '../../hooks/useTranslation';
-import {Infographic} from '../Infographic';
-import {GalleryTemplate, TEMPLATES} from './templates';
+import { AnimatePresence, motion } from 'framer-motion';
+import { uniq } from 'lodash-es';
+import { ArrowRight, Filter, Layers, Sparkles, X } from 'lucide-react';
+import { useRouter } from 'next/router';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocaleBundle } from '../../hooks/useTranslation';
+import { Infographic } from '../Infographic';
+import { GalleryTemplate, TEMPLATES } from './templates';
 
 const TRANSLATIONS = {
   'zh-CN': {
@@ -22,8 +22,8 @@ const TRANSLATIONS = {
       'hierarchy-tree': '层级树',
       'hierarchy-mindmap': '思维导图',
     },
-    heroTitlePrefix: 'Infographic',
-    heroTitleHighlight: 'Gallery',
+    heroTitlePrefix: 'AI',
+    heroTitleHighlight: '生成信息图',
     heroDescription:
       '探索我们精选的信息图模板库，高保真设计、灵活可定制，可即插即用地投入你的应用。',
     filterLabel: '筛选',
@@ -78,7 +78,7 @@ const COLLAPSED_COUNT = 5;
 // ==========================================
 // 2. Component: Glass Tag
 // ==========================================
-const TypeTag = ({label}: {label: string}) => (
+const TypeTag = ({ label }: { label: string }) => (
   <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
     <span className="w-1.5 h-1.5 rounded-full bg-link dark:bg-link-dark" />
     <span className="text-[11px] font-semibold tracking-wide text-primary dark:text-primary-dark uppercase">
@@ -106,10 +106,9 @@ const FilterChip = ({
       onClick={() => onClick(value)}
       className={`
         relative px-3.5 py-1.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-200 border
-        ${
-          isActive
-            ? 'bg-link text-white border-link shadow-secondary-button-stroke transform scale-[1.02] dark:bg-link-dark dark:border-link-dark'
-            : 'bg-card text-secondary border-primary/10 hover:border-link/50 hover:text-primary hover:bg-gray-40/5 dark:bg-card-dark dark:text-secondary-dark dark:border-primary-dark/15 dark:hover:border-link-dark/50 dark:hover:text-primary-dark dark:hover:bg-gray-60/5'
+        ${isActive
+          ? 'bg-link text-white border-link shadow-secondary-button-stroke transform scale-[1.02] dark:bg-link-dark dark:border-link-dark'
+          : 'bg-card text-secondary border-primary/10 hover:border-link/50 hover:text-primary hover:bg-gray-40/5 dark:bg-card-dark dark:text-secondary-dark dark:border-primary-dark/15 dark:hover:border-link-dark/50 dark:hover:text-primary-dark dark:hover:bg-gray-60/5'
         }
       `}>
       {label}
@@ -153,7 +152,7 @@ const GalleryCard = memo(function GalleryCard({
           }
         });
       },
-      {rootMargin: '200px'}
+      { rootMargin: '200px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -162,24 +161,24 @@ const GalleryCard = memo(function GalleryCard({
   return (
     <motion.div
       layout="position"
-      initial={{opacity: 0, scale: 0.95}}
-      whileInView={{opacity: 1, scale: 1}}
-      viewport={{once: true, margin: '-50px'}}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: '-50px' }}
       whileHover="hover"
       whileTap="tap"
       ref={cardRef}
       className="group relative w-full flex flex-col"
-      style={{aspectRatio: '23 / 16'}}
+      style={{ aspectRatio: '23 / 16' }}
       onClick={() => onClick(item.template)}>
       {/* Card Body */}
       <motion.div
         variants={{
-          hover: {y: -8, boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.1)'},
-          tap: {scale: 0.98, y: 0},
+          hover: { y: -8, boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.1)' },
+          tap: { scale: 0.98, y: 0 },
         }}
-        transition={{type: 'spring', stiffness: 400, damping: 25}}
+        transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         className="relative flex-1 bg-wash dark:bg-card-dark rounded-[.5rem] overflow-hidden border border-primary/12 dark:border-primary-dark/15 group-hover:border-link/25 shadow-nav dark:shadow-nav-dark cursor-pointer transition-colors duration-300 ease-out"
-        style={{transformStyle: 'preserve-3d'}}>
+        style={{ transformStyle: 'preserve-3d' }}>
         {/* 1. Category tag */}
         <TypeTag label={typeLabel} />
 
@@ -196,7 +195,7 @@ const GalleryCard = memo(function GalleryCard({
           <div className="w-full h-full pointer-events-none flex items-center justify-center">
             {shouldRender && (
               <Infographic
-                init={{width: '100%', height: '100%', padding: 20}}
+                init={{ width: '100%', height: '100%', padding: 20 }}
                 options={item.syntax}
               />
             )}
@@ -206,8 +205,8 @@ const GalleryCard = memo(function GalleryCard({
           <div className="absolute inset-0 bg-gradient-to-t from-wash/90 dark:from-card-dark/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8">
             <motion.div
               variants={{
-                hover: {y: 0, opacity: 1},
-                initial: {y: 20, opacity: 0},
+                hover: { y: 0, opacity: 1 },
+                initial: { y: 20, opacity: 0 },
               }}
               className="flex items-center gap-2 text-link dark:text-link-dark font-semibold text-sm bg-wash dark:bg-card-dark px-6 py-3 rounded-full shadow-secondary-button-stroke dark:shadow-secondary-button-stroke-dark border border-primary/10 dark:border-primary-dark/10">
               <Sparkles className="w-4 h-4" />
@@ -233,7 +232,7 @@ export default function GalleryPage() {
 
   useEffect(() => {
     if (!router.isReady) return;
-    const {filter} = router.query;
+    const { filter } = router.query;
     const nextFilters = filter
       ? Array.isArray(filter)
         ? filter
@@ -283,7 +282,7 @@ export default function GalleryPage() {
   }, [filteredTemplates, SERIES_DISPLAY_NAMES]);
 
   const toggleSeries = useCallback((key: string) => {
-    setExpandedSeries((prev) => ({...prev, [key]: !prev[key]}));
+    setExpandedSeries((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
 
   // Toggle logic
@@ -292,13 +291,13 @@ export default function GalleryPage() {
       setActiveFilters((prev) => {
         const next = prev[0] === type ? [] : [type];
 
-        const query = {...router.query};
+        const query = { ...router.query };
         if (next.length > 0) {
           query.filter = next[0];
         } else {
           delete query.filter;
         }
-        router.replace({pathname: router.pathname, query}, undefined, {
+        router.replace({ pathname: router.pathname, query }, undefined, {
           shallow: true,
           scroll: false,
         });
@@ -328,9 +327,9 @@ export default function GalleryPage() {
         className="pt-20 pb-12 px-5 sm:px-12 max-w-7xl mx-auto text-center md:text-left relative z-10"
         id="gallery-hero-anchor">
         <motion.div
-          initial={{opacity: 0, y: 20}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.6}}>
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 text-primary dark:text-primary-dark">
             {galleryTexts.heroTitlePrefix}{' '}
             <span className="bg-gradient-to-r from-link to-purple-40 bg-clip-text text-transparent">
@@ -346,9 +345,9 @@ export default function GalleryPage() {
       {/* Filter Bar Area */}
       <div className="sticky top-16 z-40 dark:bg-gray-95/90 backdrop-blur-xl border-b border-primary/5 dark:border-primary-dark/5 py-4 mb-8 transition-all">
         <motion.div
-          initial={{opacity: 0, y: 20}}
-          animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.6}}>
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}>
           <div className="px-5 sm:px-12 max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             {/* Filters Left */}
             <div className="flex flex-wrap items-center gap-2">
@@ -372,17 +371,17 @@ export default function GalleryPage() {
               <AnimatePresence>
                 {activeFilters.length > 0 && (
                   <motion.button
-                    initial={{opacity: 0, scale: 0.8}}
-                    animate={{opacity: 1, scale: 1}}
-                    exit={{opacity: 0, scale: 0.8}}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
                     onClick={() => {
                       setActiveFilters([]);
-                      const query = {...router.query};
+                      const query = { ...router.query };
                       delete query.filter;
                       router.replace(
-                        {pathname: router.pathname, query},
+                        { pathname: router.pathname, query },
                         undefined,
-                        {shallow: true, scroll: false}
+                        { shallow: true, scroll: false }
                       );
                     }}
                     className="ml-2 p-1.5 text-tertiary dark:text-tertiary-dark hover:text-link hover:dark:text-link-dark hover:bg-gray-40/5 dark:hover:bg-gray-60/5 rounded-full transition-colors"
@@ -409,7 +408,7 @@ export default function GalleryPage() {
 
       {/* Grid Area */}
       <main className="px-5 sm:px-12 pb-24 max-w-7xl mx-auto relative z-10 space-y-8">
-        {groupedTemplates.map(({key, label, items}) => {
+        {groupedTemplates.map(({ key, label, items }) => {
           const isExpanded = !!expandedSeries[key];
           const visibleItems = isExpanded
             ? items
@@ -437,9 +436,8 @@ export default function GalleryPage() {
                         : galleryTexts.expandAll}
                     </span>
                     <ArrowRight
-                      className={`w-4 h-4 transition-transform ${
-                        isExpanded ? 'rotate-90' : ''
-                      }`}
+                      className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''
+                        }`}
                     />
                   </button>
                 )}
