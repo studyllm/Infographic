@@ -1,5 +1,5 @@
-import {InfographicOptions, Infographic as Renderer} from '@antv/infographic';
-import {useTheme} from 'hooks/useTheme';
+import { InfographicOptions, Infographic as Renderer } from '@antv/infographic';
+import { useTheme } from 'hooks/useTheme';
 import {
   CSSProperties,
   forwardRef,
@@ -26,7 +26,7 @@ export const Infographic = forwardRef<
     className?: string;
     style?: CSSProperties;
   }
->(({init, onError, options, enableEditor = false, className, style}, ref) => {
+>(({ init, onError, options, enableEditor = false, className, style }, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const instanceRef = useRef<Renderer | null>(null);
   const theme = useTheme();
@@ -55,11 +55,11 @@ export const Infographic = forwardRef<
       if (typeof options === 'string') {
         instanceRef.current!.render(options as string);
       } else if (options) {
-        const finalOptions = {...options};
+        const finalOptions = { ...options };
         delete (finalOptions as Partial<InfographicOptions>).container;
 
         if (isDark) {
-          finalOptions.themeConfig = {...finalOptions.themeConfig};
+          finalOptions.themeConfig = { ...finalOptions.themeConfig };
           finalOptions.theme ||= 'dark';
           finalOptions.themeConfig!.colorBg = '#000';
         }
@@ -83,27 +83,47 @@ export const Infographic = forwardRef<
   const handleCopy = useCallback(async () => {
     const instance = instanceRef.current;
     if (!instance) {
+      console.warn('Infographic instance not available');
       return false;
     }
 
     try {
+      // Check if infographic is rendered by verifying getOptions returns valid data
+      const options = instance.getOptions?.();
+      if (!options || !options.data) {
+        console.warn('Infographic is not rendered yet');
+        return false;
+      }
+
       const dataUrl = await instance.toDataURL();
       if (!dataUrl) {
+        console.warn('Failed to generate data URL');
         return false;
       }
 
       const clipboard = navigator?.clipboard;
       if (!clipboard) {
+        console.warn('Clipboard API not available');
         return false;
       }
 
       if ('write' in clipboard && typeof ClipboardItem !== 'undefined') {
-        const res = await fetch(dataUrl);
-        const blob = await res.blob();
-        await clipboard.write([new ClipboardItem({[blob.type]: blob})]);
+        // Optimized: Direct Base64 decoding instead of fetch()
+        // This eliminates unnecessary network stack overhead and decode/encode cycles
+        const arr = dataUrl.split(',');
+        const mime = arr[0].match(/:(.*?);/)?.[1] || 'image/png';
+        const bstr = atob(arr[1]);
+        const n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        for (let i = 0; i < n; i++) {
+          u8arr[i] = bstr.charCodeAt(i);
+        }
+        const blob = new Blob([u8arr], { type: mime });
+        await clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
       } else if ('writeText' in clipboard) {
         await clipboard.writeText(dataUrl);
       } else {
+        console.warn('Clipboard write method not available');
         return false;
       }
 
@@ -158,7 +178,7 @@ export const Infographic = forwardRef<
     if (!instance) return;
 
     try {
-      const svgDataUrl = await instance.toDataURL({type: 'svg'});
+      const svgDataUrl = await instance.toDataURL({ type: 'svg' });
       if (!svgDataUrl) return;
 
       // Convert data URL to blob

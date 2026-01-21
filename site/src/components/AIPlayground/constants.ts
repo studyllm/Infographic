@@ -8,9 +8,12 @@ export const STORAGE_KEYS = {
 
 export const DEFAULT_CONFIG: AIConfig = {
   provider: 'openai',
+  // baseUrl: '',
+  // model: '',
+  // apiKey: '',
   baseUrl: 'https://openrouter.ai/api/v1',
   model: 'google/gemini-3-flash-preview',
-  apiKey: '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',
+  apiKey: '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',
 };
 
 export const PROVIDER_OPTIONS: Array<{
